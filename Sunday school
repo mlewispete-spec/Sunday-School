@@ -1,0 +1,83 @@
+from pptx import Presentation
+from pptx.util import Inches, Pt
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.dml.color import RGBColor
+
+# Create presentation
+prs = Presentation()
+
+# Define slide layouts
+title_layout = prs.slide_layouts[0]  # Title slide
+content_layout = prs.slide_layouts[1]  # Title + Content
+
+# Helper function to add a slide with notes and placeholder image
+def add_content_slide(title, content, notes, image_desc="Image Placeholder"):
+    slide = prs.slides.add_slide(content_layout)
+    slide.shapes.title.text = title
+    slide.placeholders[1].text = content
+    # Add notes
+    slide.notes_slide.notes_text_frame.text = notes
+    # Add placeholder rectangle for image
+    left = Inches(5.5)
+    top = Inches(1.5)
+    width = Inches(3)
+    height = Inches(2)
+    shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, left, top, width, height)
+    shape.fill.solid()
+    shape.fill.fore_color.rgb = RGBColor(200, 200, 200)
+    shape.line.color.rgb = RGBColor(0, 0, 0)
+    shape.text = image_desc
+
+# 1. Cover Slide
+slide = prs.slides.add_slide(title_layout)
+slide.shapes.title.text = "Practicing God’s Presence"
+slide.placeholders[1].text = "A Middle School Sunday School Study\nBased on Brother Lawrence"
+slide.notes_slide.notes_text_frame.text = "Introduce the study, explain who Brother Lawrence was, and set expectations for learning about practicing God's presence in daily life."
+# Add subtle color accent rectangle
+shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(4), Inches(10), Inches(0.2))
+shape.fill.solid()
+shape.fill.fore_color.rgb = RGBColor(200, 230, 255)  # soft blue accent
+shape.line.fill.background()
+
+# 2. Slide: Who Was Brother Lawrence?
+add_content_slide(
+    "Who Was Brother Lawrence?",
+    "• Lived in 17th-century France\n• Lay brother in a monastery\n• Known for simplicity and devotion\n• Practiced God's presence in everyday life",
+    "Explain briefly Brother Lawrence's background, emphasizing his ordinary life and extraordinary spiritual practice.",
+    "Image of monastery or simple daily life"
+)
+
+# 3. Slide: What Is the Book About?
+add_content_slide(
+    "What Is the Book About?",
+    "• Collection of letters and conversations\n• Focused on continual awareness of God\n• Shows how to turn ordinary tasks into acts of love and prayer",
+    "Highlight the main theme: God’s presence in everyday activities, making spiritual life practical and accessible for students.",
+    "Image of open book or scroll"
+)
+
+# 4. Slide: Central Message
+add_content_slide(
+    "Central Message",
+    "• God is always present\n• We can serve and love God in small tasks\n• Spiritual life is about awareness, not just formal prayers",
+    "Discuss how the book encourages students to see God in the small, ordinary parts of life.",
+    "Image of daily chores or simple activities"
+)
+
+# 5. Slide: Key Quote
+add_content_slide(
+    "Key Quote",
+    "“We ought not to be weary of doing little things for the love of God.” — Brother Lawrence",
+    "Encourage students to reflect on the idea that small acts done with love are spiritually significant.",
+    "Image of hands helping or small acts of kindness"
+)
+
+# 6. Slide: Supporting Scripture
+add_content_slide(
+    "Supporting Scripture",
+    "“Whatever you do, do it heartily, as to the Lord and not to men.” — Colossians 3:23 (NKJV)",
+    "Connect the book’s teaching to the Bible. Ask students how they can apply this verse in daily life.",
+    "Image of Bible or light shining through pages"
+)
+
+# Save the presentation
+prs.save("Practicing_Gods_Presence_Intro_Preview.pptx")
